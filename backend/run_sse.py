@@ -70,7 +70,7 @@ def main():
             webbrowser.open(f"http://localhost:{port}/")
         threading.Thread(target=_open_browser, daemon=True).start()
 
-    uvicorn.run(final_app, host=host, port=port)
+    uvicorn.run(final_app, host="0.0.0.0", port=port)
 
 
 if __name__ == "__main__":
