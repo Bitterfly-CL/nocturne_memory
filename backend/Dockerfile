@@ -1,7 +1,14 @@
 FROM python:3.12-slim
 
 # 安装系统依赖（libpq-dev 供 asyncpg/psycopg2 编译，build-essential 供 C 扩展和标准库头文件，postgresql-client 供 pg_dump 备份）
-RUN apt-get update \
+# 添加 PostgreSQL 官方源并安装客户端
+RUN install -d /usr/share/postgresql-common/pgdg \
+    && curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+       -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+    && . /etc/os-release \
+    && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" \
+       > /etc/apt/sources.list.d/pgdg.list \
+    && apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
         curl \
@@ -9,7 +16,6 @@ RUN apt-get update \
         libpq-dev \
         postgresql-client-18 \
     && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
 # 优先复制 requirements.txt 以利用 Docker 层缓存
