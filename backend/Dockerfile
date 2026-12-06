@@ -27,4 +27,10 @@ RUN adduser --disabled-password --gecos '' appuser \
 RUN mkdir -p /app/snapshots /app/backups \
     && chown appuser:appuser /app/snapshots /app/backups
 
+
+RUN mkdir -p /app/config && chmod 777 /app/config
+ENV CONFIG_PATH=/app/config/config.json
+
 USER appuser
+
+CMD ["python", "run_sse.py"]
