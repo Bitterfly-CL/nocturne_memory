@@ -17,8 +17,8 @@ RUN install -d /usr/share/postgresql-common/pgdg \
         postgresql-client-18 \
     && rm -rf /var/lib/apt/lists/*
 
-RUN rm -f /usr/bin/pg_dump /usr/bin/pg_restore
-RUN ln -sf /usr/lib/postgresql/18/bin/pg_dump /usr/local/bin/pg_dump
+RUN update-alternatives --install /usr/bin/pg_dump pg_dump /usr/lib/postgresql/18/bin/pg_dump 100
+RUN update-alternatives --set pg_dump /usr/lib/postgresql/18/bin/pg_dump
 # 优先复制 requirements.txt 以利用 Docker 层缓存
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
