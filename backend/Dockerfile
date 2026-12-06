@@ -7,7 +7,7 @@ RUN apt-get update \
         curl \
         libc6-dev \
         libpq-dev \
-        postgresql-client \
+        postgresql-client-18 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
