@@ -22,6 +22,8 @@ RUN apt-get update \
 
 RUN update-alternatives --install /usr/bin/pg_dump pg_dump /usr/lib/postgresql/18/bin/pg_dump 100
 RUN update-alternatives --set pg_dump /usr/lib/postgresql/18/bin/pg_dump
+WORKDIR /app
+
 # 优先复制 requirements.txt 以利用 Docker 层缓存
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
